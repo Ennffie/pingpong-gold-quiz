@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>香港乒乓球金章筆試練習</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#102033;--muted:#667085;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--line:#e5e7eb;--gold:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:linear-gradient(180deg,#fff7e6 0,#f6f8fb 220px);color:var(--text)}
+header{padding:22px 16px 14px;max-width:960px;margin:auto}.badge{display:inline-flex;gap:6px;align-items:center;background:#fff3cd;color:#8a5a00;border:1px solid #ffe08a;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}h1{font-size:26px;line-height:1.15;margin:12px 0 6px}.sub{color:var(--muted);font-size:14px;line-height:1.5}.wrap{max-width:960px;margin:auto;padding:0 16px 28px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.06);padding:16px;margin:12px 0}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.btn{border:0;border-radius:13px;padding:13px 14px;font-weight:800;font-size:15px;cursor:pointer;background:#eaf1ff;color:#1747a6}.btn.primary{background:var(--blue);color:white}.btn.gold{background:#f59e0b;color:#231400}.btn.ghost{background:#f3f4f6;color:#111827}.btn.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.55}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{font-size:12px;border-radius:999px;padding:5px 9px;background:#f1f5f9;color:#475569}.pill.bad{background:#fee2e2;color:#991b1b}.pill.good{background:#dcfce7;color:#166534}.progress{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e);width:0%}.q{font-size:20px;font-weight:900;line-height:1.35;margin:12px 0}.opts{display:grid;gap:9px;margin-top:12px}.opt{width:100%;text-align:left;border:1.5px solid var(--line);background:white;border-radius:14px;padding:13px;font-size:16px;line-height:1.35}.opt.correct{border-color:#22c55e;background:#ecfdf5}.opt.wrong{border-color:#ef4444;background:#fef2f2}.explain{background:#f8fafc;border-left:5px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;line-height:1.55}.hidden{display:none!important}.topic{font-size:13px;color:#2563eb;font-weight:800}.reviewItem{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}.small{font-size:12px;color:var(--muted);line-height:1.45}.footer{font-size:12px;color:var(--muted);padding:18px 0;line-height:1.55}select{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:14px;max-width:100%}
+@media(max-width:640px){h1{font-size:23px}.grid{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}.card{border-radius:0;margin-left:-16px;margin-right:-16px;border-left:0;border-right:0}.q{font-size:18px}.opt{font-size:15px}.wrap{padding-bottom:70px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">🏓 金章筆試練習 · 2026 範圍</div>
+  <h1>香港乒乓球金章筆試練習</h1>
+  <div class="sub">根據恒生乒乓球學院「章別獎勵計劃學習手冊 2026年5月修訂」及官方金章筆試範圍整理。題目為原創練習題，適合考前補習同每日溫習。</div>
+</header>
+<div class="wrap">
+  <section id="home" class="card">
+    <div class="grid">
+      <div class="stat"><b id="totalQ">60</b><span>題庫題目</span></div>
+      <div class="stat"><b id="doneCount">0</b><span>已做題數</span></div>
+      <div class="stat"><b id="accRate">--</b><span>答啱率</span></div>
+      <div class="stat"><b id="wrongCount">0</b><span>錯題簿</span></div>
+    </div>
+    <h2>開始練習</h2>
+    <div class="modes">
+      <button class="btn primary" onclick="startQuiz('quick')">⚡ 10題 Quick Quiz</button>
+      <button class="btn gold" onclick="startQuiz('mock')">📝 30題模擬筆試</button>
+      <button class="btn" onclick="startQuiz('wrong')">🔁 錯題重溫</button>
+      <button class="btn ghost" onclick="showTopics()">📚 分類專練</button>
+    </div>
+    <div id="topicBox" class="hidden" style="margin-top:12px">
+      <div class="row"><select id="topicSelect"></select><button class="btn primary" onclick="startQuiz('topic')">開始分類練習</button></div>
+    </div>
+    <div class="explain"><b>更有效讀法：</b>每日做 10 題 → 錯題即日重做 → 考前兩日只做「錯題簿 + 模擬筆試」。小朋友會記得快好多，唔使死背晒成份手冊。</div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="row" style="justify-content:space-between"><span class="pill" id="modeLabel"></span><span class="pill" id="timer">00:00</span></div>
+    <div class="progress" style="margin:12px 0"><div class="bar" id="bar"></div></div>
+    <div class="topic" id="topic"></div>
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+    <div id="explain" class="explain hidden"></div>
+    <div class="row" style="margin-top:14px"><button id="nextBtn" class="btn primary hidden" onclick="nextQ()">下一題</button><button class="btn ghost" onclick="goHome()">返回</button></div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 id="resultTitle">完成！</h2>
+    <div class="grid">
+      <div class="stat"><b id="scoreText">0/0</b><span>分數</span></div>
+      <div class="stat"><b id="percentText">0%</b><span>正確率</span></div>
+      <div class="stat"><b id="timeText">--</b><span>用時</span></div>
+      <div class="stat"><b id="newWrongText">0</b><span>今次錯題</span></div>
+    </div>
+    <div id="advice" class="explain"></div>
+    <div class="row"><button class="btn primary" onclick="startQuiz('wrong')">重做錯題</button><button class="btn gold" onclick="startQuiz('mock')">再做模擬考</button><button class="btn ghost" onclick="goHome()">返回首頁</button></div>
+    <h3>今次錯題</h3><div id="wrongList"></div>
+  </section>
+
+  <section class="footer">官方參考：恒生乒乓球學院「章別獎勵計劃學習手冊（2026年5月修訂）」及「章別筆試考試範圍」。本網站只作補習練習用途，並非官方考試題目或答案。</section>
+</div>
+<script>
+const QUESTIONS = [
+{t:'歷史及發展',q:'乒乓球最早大約起源於哪個地方？',o:['中國','英國','日本','瑞典'],a:1,e:'手冊提到乒乓球起源於英國十九世紀末，由室內餐桌遊戲演變。'},
+{t:'歷史及發展',q:'乒乓球在奧運會正式成為比賽項目是哪一年？',o:['1926年','1959年','1988年','2000年'],a:2,e:'1988年漢城奧運，乒乓球正式列入奧運比賽項目。'},
+{t:'歷史及發展',q:'世界乒乓球錦標賽首次舉行是哪一年？',o:['1900年','1926年','1959年','1988年'],a:1,e:'世界乒乓球錦標賽於1926年首次舉行。'},
+{t:'歷史及發展',q:'由2001年9月1日起，乒乓球賽制由每局21分改為每局多少分？',o:['9分','10分','11分','15分'],a:2,e:'由2001年9月1日起，每局由21分改為11分。'},
+{t:'歷史及發展',q:'現代乒乓球「40+」通常代表甚麼？',o:['球拍厚度','新塑料球標誌','球網高度','比賽局數'],a:1,e:'國際乒聯現以40+作為新塑料球的標誌。'},
+{t:'歷史及發展',q:'38毫米小球時代由甚麼時候起被40毫米大球取代？',o:['1988年','2000年10月1日','2001年9月1日','2014年'],a:1,e:'2000年10月1日起，40毫米大球取代38毫米小球。'},
+
+{t:'握拍與器材',q:'握拍時最理想的力度是？',o:['越緊越好','越鬆越好','不能過緊或過鬆','只用手指尖拿住'],a:2,e:'過緊會令手腕僵硬，過鬆會影響力量和準確性。'},
+{t:'握拍與器材',q:'橫拍握法主要用哪兩隻手指控制球拍及發力？',o:['尾指和無名指','食指和拇指','中指和尾指','拇指和尾指'],a:1,e:'橫拍握法用食指和拇指夾住及控制球拍。'},
+{t:'握拍與器材',q:'直拍的拍柄相比橫拍通常較？',o:['長','短','闊一倍','沒有分別'],a:1,e:'手冊提到直拍拍柄較橫拍短。'},
+{t:'握拍與器材',q:'反貼膠的主要特徵是？',o:['表面平整、黏性強','顆粒最高','完全沒有摩擦','只能防守'],a:0,e:'反貼膠表面平整、黏性強，容易控制和製造旋轉。'},
+{t:'握拍與器材',q:'防弧膠主要用來對付甚麼球？',o:['不轉球','強烈上旋弧圈球','發球失誤','高吊球'],a:1,e:'防弧膠旋轉弱、不太吃旋，常用於消除強烈上旋弧圈球。'},
+{t:'握拍與器材',q:'長膠回球的旋轉特點是？',o:['永遠上旋','永遠下旋','通常形成來球的反旋轉','完全不可控'],a:2,e:'長膠常產生反旋轉：來球上旋，回球偏下旋；來球下旋，回球偏上旋。'},
+{t:'握拍與器材',q:'海綿連膠皮總厚度不得超過多少？',o:['2毫米','3毫米','4毫米','5毫米'],a:2,e:'手冊列明海綿連膠皮總厚度不超過4毫米。'},
+{t:'握拍與器材',q:'比賽使用的膠皮需有甚麼標誌？',o:['NBA','ITTF 國際乒聯','FIFA','HKID'],a:1,e:'膠面必須印有ITTF標誌，並在現行核准名單內。'},
+{t:'握拍與器材',q:'正膠較適合哪類打法？',o:['快攻/扣殺','純削球','完全不進攻','只發球'],a:0,e:'正膠速度快、突發性強，較常用於快攻或扣殺。'},
+{t:'握拍與器材',q:'生膠相對正膠通常有甚麼特點？',o:['膠粒較硬，完全無變化','回球變化及飄忽性較大','只可用作球拍背面','不能比賽'],a:1,e:'生膠膠粒較軟，回球變化及飄忽性較大，抗旋轉能力較好。'},
+
+{t:'基本技術',q:'基本功包括哪些主要元素？',o:['準確性、速度、力量、旋轉、落點','只包括力量','只包括跑步','只包括發球'],a:0,e:'手冊列出基本功包括擊球準確性、速度、力量、旋轉和落點。'},
+{t:'基本技術',q:'準備姿勢中，兩膝應該？',o:['完全伸直','微曲','跪下','只彎一邊'],a:1,e:'準備姿勢要求兩膝微曲，上身稍前傾。'},
+{t:'基本技術',q:'右手執拍者準備姿勢通常哪隻腳稍前？',o:['左腳','右腳','兩腳完全並排不可前後','沒有要求'],a:0,e:'手冊以右手執拍者為例，左腳稍前。'},
+{t:'基本技術',q:'發上旋球時，球拍應大致怎樣摩擦球？',o:['由下向上','由上向下','完全不摩擦','只拍球底'],a:0,e:'由下向上摩擦球，會令球向上旋轉。'},
+{t:'基本技術',q:'發下旋球時，對方接球較容易出現甚麼情況？',o:['彈高或出界','落網','一定得分','變成長膠'],a:1,e:'下旋球會下沉，對方處理不好容易落網。'},
+{t:'基本技術',q:'接發球通常要判斷來球的甚麼？',o:['落點、旋轉，並配合步法','球員身高','觀眾人數','球拍價錢'],a:0,e:'接發球要判斷落點、旋轉，選擇合適站位和技術。'},
+{t:'基本技術',q:'接發球站位距離球檯約多少？',o:['5-10厘米','30-40厘米','1米以上','完全貼住球檯'],a:1,e:'手冊提到接發球站位距離球檯約30-40厘米。'},
+{t:'基本技術',q:'正手近檯攻球的特點是？',o:['站位遠、動作大','站位近、速度快、動作小','一定要削球','只可打下旋'],a:1,e:'正手近檯攻球特點是站位近、速度快、動作小。'},
+{t:'基本技術',q:'中檯正手攻球身體離球檯約多少？',o:['10厘米','30厘米','70厘米','2米'],a:2,e:'手冊描述中檯攻球約離球檯70厘米。'},
+{t:'基本技術',q:'反手攻球技術包括哪一項？',o:['反手快撥','背向球檯擊球','用腳踢球','只可擋球不可攻'],a:0,e:'反手攻球包括反手快撥、快帶、拉球、中檯對拉等。'},
+{t:'基本技術',q:'直板反手推擋對哪類打法特別重要？',o:['直拍左推右攻','只削球打法','羽毛球打法','守門員打法'],a:0,e:'推擋對直拍左推右攻打法有重要地位。'},
+{t:'基本技術',q:'搓球主要屬於哪類技術？',o:['過渡及戰術控制技術','只用作慶祝','一定直接得分','完全無旋轉'],a:0,e:'搓球是重要過渡技術，也是戰術運用的一部分。'},
+{t:'基本技術',q:'步法的重要性主要在於？',o:['幫助在合適時間及位置擊球','只為了跑得靚','避免裁判看到','增加球拍重量'],a:0,e:'掌握步法可令球員在合適擊球時間和位置擊球，提高質量。'},
+
+{t:'雙打',q:'雙打技術建立在哪個基礎上？',o:['單打技術水平','球拍顏色','隊衣款式','抽籤運氣'],a:0,e:'手冊指出雙打技術建立在單打技術基礎上。'},
+{t:'雙打',q:'雙打中每名運動員擊球後應該？',o:['站在原地不動','讓位給同伴','離開球場','要求重發'],a:1,e:'雙打需要輪流交替擊球，擊球後要讓位給同伴。'},
+{t:'雙打',q:'培養好的雙打配對通常需要？',o:['長期一起訓練磨合','只在賽前合練一次','兩人同姓','用同一款球鞋'],a:0,e:'雙打默契要靠長期訓練磨合。'},
+{t:'雙打',q:'2004年奧運男雙銀牌的香港組合是？',o:['高禮澤 / 李靜','黃鎮廷 / 杜凱琹','何鈞傑 / 李皓晴','馬龍 / 樊振東'],a:0,e:'手冊列出2004奧運男雙：高禮澤 / 李靜，銀牌。'},
+{t:'雙打',q:'黃鎮廷 / 杜凱琹在多屆世界錦標賽取得哪個混雙成績？',o:['金牌','銀牌','銅牌','沒有參賽'],a:2,e:'手冊列出黃鎮廷/杜凱琹多次於世錦賽混雙取得銅牌。'},
+{t:'雙打',q:'雙打項目重要的原因之一是？',o:['團體賽可能有雙打場次，影響勝負','雙打不用規則','雙打一定比單打易','雙打沒有發球'],a:0,e:'雙打在團體賽和多項大賽中都有重要位置，對勝負關鍵。'},
+
+{t:'打法類型',q:'快攻型打法重點提高甚麼？',o:['攻球速度、力量及準確性','只提高身高','只練削球','只練發球擦網'],a:0,e:'快攻型要求重點提高攻球速度、力量及準確性。'},
+{t:'打法類型',q:'快攻型打法的變化能力主要以甚麼為主？',o:['落點、快慢節奏變化','只靠球拍顏色','只靠大叫','完全不變'],a:0,e:'快攻型以落點和快慢節奏變化為主，旋轉變化為輔。'},
+{t:'打法類型',q:'弧圈結合快攻型應提高甚麼？',o:['拉弧圈球的旋轉和力量','只提高削球弧線','只練長跑','避免進攻'],a:0,e:'弧圈/快攻結合型重視拉弧圈球的旋轉、力量、準確性和速度。'},
+{t:'打法類型',q:'削球打法技術質量重點是？',o:['削球旋轉變化和穩健性','只求球越高越好','完全不需要步法','只做快攻'],a:0,e:'削球要求旋轉變化和穩健性，並控制削球弧線高度。'},
+{t:'打法類型',q:'削球型球員心理要求較重視？',o:['心理穩定、耐力及毅力','只求刺激','容易放棄','只靠運氣'],a:0,e:'手冊指出削球打法需要心理穩定，培養耐力及毅力。'},
+{t:'打法類型',q:'以下哪位是快攻結合弧圈/弧圈結合快攻的代表人物例子？',o:['馬龍','裁判員','乒乓球檯','網柱'],a:0,e:'手冊列出馬龍、樊振東、許昕等為相關打法代表例子。'},
+
+{t:'賽制',q:'國際公開錦標賽一般可包括以下哪個項目？',o:['男子單打','100米跑','跳高','游泳接力'],a:0,e:'乒乓球比賽項目包括單打、雙打、混雙及團體。'},
+{t:'賽制',q:'比賽一般可採用哪種局制？',o:['三局兩勝、五局三勝或七局四勝','只打一局','十局六勝','沒有局數'],a:0,e:'手冊列出常見三局兩勝、五局三勝、七局四勝。'},
+{t:'賽制',q:'分組循環賽勝者得多少分？',o:['0分','1分','2分','5分'],a:2,e:'循環賽勝者得2分，敗者得1分，未參與或未完成得0分。'},
+{t:'賽制',q:'分組循環賽敗者通常得多少分？',o:['0分','1分','2分','扣1分'],a:1,e:'敗者得1分。'},
+{t:'賽制',q:'分組循環若兩人或以上積分相同，首先比較甚麼？',o:['相關成員之間勝負比率/場數','年齡','身高','球拍價錢'],a:0,e:'先以相關成員之間勝負比率定名次，首先計算場數，再局數、分數。'},
+{t:'賽制',q:'若用盡比較方式仍不能分出循環賽名次，應怎樣決定？',o:['抽籤','重考筆試','由觀眾投票','全部第一名'],a:0,e:'若仍無法解決積分相同，應以抽籤決定。'},
+{t:'賽制',q:'五場單打團體賽中，每隊必須幾位隊員出賽？',o:['1位','2位','3位','5位'],a:2,e:'五場單打制每隊必須三位隊員出賽。'},
+{t:'賽制',q:'五場單打團體賽中，一隊首先勝出幾場即結束全場？',o:['1場','2場','3場','5場'],a:2,e:'當一隊首先獲勝三場比賽，全場比賽結束。'},
+{t:'賽制',q:'「四場單打及一場雙打」團體賽第三場是？',o:['雙打','暫停','教練比賽','體能測試'],a:0,e:'比賽次序為A-X、B-Y、雙打、A-Y、B-X。'},
+
+{t:'比賽規則',q:'標準乒乓球檯長度是多少？',o:['2.74米','1.525米','76厘米','15.25厘米'],a:0,e:'比賽檯面長2.74米。'},
+{t:'比賽規則',q:'標準乒乓球檯闊度是多少？',o:['2.74米','1.525米','40毫米','2厘米'],a:1,e:'比賽檯面寬1.525米。'},
+{t:'比賽規則',q:'標準乒乓球檯離地高度是多少？',o:['40厘米','76厘米','152.5厘米','274厘米'],a:1,e:'比賽檯面離地高76厘米。'},
+{t:'比賽規則',q:'球檯邊線及端線寬度是多少？',o:['2厘米','3毫米','15.25厘米','40毫米'],a:0,e:'邊線及端線均為2厘米寬的白線。'},
+{t:'比賽規則',q:'雙打中線寬度是多少？',o:['2厘米','3毫米','15.25厘米','40毫米'],a:1,e:'雙打各檯區由3毫米寬的白色中線分成兩個半區。'},
+{t:'比賽規則',q:'球網頂端距離比賽檯面高度是多少？',o:['2厘米','3毫米','15.25厘米','76厘米'],a:2,e:'整個球網頂端距離比賽檯面15.25厘米。'},
+{t:'比賽規則',q:'網柱外緣離開邊線外緣的距離是多少？',o:['15.25厘米','2.74米','1.525米','30厘米'],a:0,e:'網柱外緣離開邊線外緣15.25厘米。'},
+{t:'比賽規則',q:'標準乒乓球直徑約為多少？',o:['20毫米','30毫米','40毫米','50毫米'],a:2,e:'球應為圓球體，直徑約40毫米。'},
+{t:'比賽規則',q:'標準乒乓球重量是多少？',o:['1.5克','2.7克','4克','15.25克'],a:1,e:'標準球重2.7克。'},
+{t:'比賽規則',q:'比賽用球可以是甚麼顏色？',o:['白色或橙色及無光澤','紅色或藍色','任何螢光色','透明'],a:0,e:'球應呈白色或橙色及無光澤。'},
+{t:'比賽規則',q:'標準球由30厘米高落到檯面，彈起高度約為？',o:['10厘米','15.25厘米','23厘米','76厘米'],a:2,e:'檯面應有均勻彈性，標準球由30厘米高落下彈起約23厘米。'},
+{t:'比賽規則',q:'比賽檯面包括哪一部分？',o:['球檯上面的邊緣','上面邊緣以下側面','場外地板','觀眾席'],a:0,e:'比賽檯面包括球檯上面的邊緣，不包括側面。'}
+];
+let state={list:[],i:0,score:0,wrong:[],answered:false,start:0,timer:null,mode:''};
+const $=id=>document.getElementById(id);
+function loadStats(){return JSON.parse(localStorage.getItem('pp_gold_stats')||'{"done":0,"correct":0,"wrongIds":[]}')}
+function saveStats(s){localStorage.setItem('pp_gold_stats',JSON.stringify(s)); updateHomeStats()}
+function updateHomeStats(){const s=loadStats();$('totalQ').textContent=QUESTIONS.length;$('doneCount').textContent=s.done;$('wrongCount').textContent=s.wrongIds.length;$('accRate').textContent=s.done?Math.round(s.correct/s.done*100)+'%':'--'}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function showTopics(){const topics=[...new Set(QUESTIONS.map(x=>x.t))];$('topicSelect').innerHTML=topics.map(t=>`<option>${t}</option>`).join('');$('topicBox').classList.toggle('hidden')}
+function startQuiz(mode){let pool=QUESTIONS.map((q,i)=>({...q,id:i})); const stats=loadStats(); state.mode=mode;
+ if(mode==='quick') pool=shuffle(pool).slice(0,10);
+ if(mode==='mock') pool=shuffle(pool).slice(0,30);
+ if(mode==='wrong') pool=pool.filter(q=>stats.wrongIds.includes(q.id));
+ if(mode==='topic'){const t=$('topicSelect').value; pool=shuffle(pool.filter(q=>q.t===t));}
+ if(!pool.length){alert('暫時冇錯題，先做 Quick Quiz 啦！'); return startQuiz('quick')}
+ state={list:pool,i:0,score:0,wrong:[],answered:false,start:Date.now(),timer:null,mode};
+ $('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
+ $('modeLabel').textContent= mode==='quick'?'10題 Quick Quiz':mode==='mock'?'30題模擬筆試':mode==='wrong'?'錯題重溫':'分類專練';
+ clearInterval(state.timer); state.timer=setInterval(updateTimer,1000); updateTimer(); renderQ();}
+function updateTimer(){const sec=Math.floor((Date.now()-state.start)/1000);$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function renderQ(){const q=state.list[state.i]; state.answered=false; $('bar').style.width=(state.i/state.list.length*100)+'%'; $('topic').textContent=`${q.t} · 第 ${state.i+1}/${state.list.length} 題`; $('question').textContent=q.q; $('explain').classList.add('hidden'); $('nextBtn').classList.add('hidden');
+ $('opts').innerHTML=q.o.map((x,i)=>`<button class="opt" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('');}
+function answer(i){if(state.answered)return; state.answered=true; const q=state.list[state.i]; const btns=[...document.querySelectorAll('.opt')]; btns.forEach((b,idx)=>{if(idx===q.a)b.classList.add('correct'); if(idx===i&&idx!==q.a)b.classList.add('wrong'); b.disabled=true});
+ const stats=loadStats(); stats.done++; if(i===q.a){state.score++; stats.correct++; stats.wrongIds=stats.wrongIds.filter(x=>x!==q.id)} else {state.wrong.push({...q,chosen:i}); if(!stats.wrongIds.includes(q.id))stats.wrongIds.push(q.id)} saveStats(stats);
+ $('explain').innerHTML=(i===q.a?'✅ <b>答啱！</b>':'❌ <b>答錯。</b>')+'<br>'+q.e; $('explain').classList.remove('hidden'); $('nextBtn').classList.remove('hidden'); $('bar').style.width=((state.i+1)/state.list.length*100)+'%';}
+function nextQ(){state.i++; if(state.i>=state.list.length)return finish(); renderQ()}
+function finish(){clearInterval(state.timer); $('quiz').classList.add('hidden'); $('result').classList.remove('hidden'); const total=state.list.length, pct=Math.round(state.score/total*100), sec=Math.floor((Date.now()-state.start)/1000);
+ $('scoreText').textContent=`${state.score}/${total}`;$('percentText').textContent=pct+'%';$('timeText').textContent=Math.floor(sec/60)+'分'+(sec%60)+'秒';$('newWrongText').textContent=state.wrong.length;$('resultTitle').textContent=pct>=80?'好叻！合格水平 ✅':pct>=60?'差少少，再溫錯題 💪':'要重點補習錯題簿 📚';
+ $('advice').innerHTML=pct>=80?'可以開始做計時模擬考，保持手感。':pct>=60?'建議即刻重做錯題，再針對弱項分類練習。':'先唔好急住模擬考，做「分類專練」打底，再每日10題。';
+ $('wrongList').innerHTML=state.wrong.length?state.wrong.map(w=>`<div class="reviewItem"><b>${w.q}</b><div class="small">你答：${w.o[w.chosen]}<br>正確：${w.o[w.a]}<br>${w.e}</div></div>`).join(''):'<div class="small">今次冇錯題，好嘢！</div>'; updateHomeStats()}
+function goHome(){clearInterval(state.timer);$('quiz').classList.add('hidden');$('result').classList.add('hidden');$('home').classList.remove('hidden');updateHomeStats()}
+updateHomeStats();
+</script>
+</body>
+</html>
